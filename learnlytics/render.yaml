@@ -3,7 +3,7 @@ services:
     name: learnlytics
     runtime: python
     plan: free
-    rootDir: backend
+    rootDir: learnlytics/backend
     buildCommand: pip install -r requirements.txt
     startCommand: python seed.py && gunicorn wsgi:app --workers 2 --threads 4 --timeout 120
     healthCheckPath: /api/health
