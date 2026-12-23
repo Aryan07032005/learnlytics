@@ -1,0 +1,10 @@
+{
+  "name": "learnlytics-frontend",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../backend/app/static/app.js",
+    "watch": "esbuild src/main.jsx --bundle --jsx=automatic --define:process.env.NODE_ENV=\\\"development\\\" --outfile=../backend/app/static/app.js --watch"
+  },
+  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
