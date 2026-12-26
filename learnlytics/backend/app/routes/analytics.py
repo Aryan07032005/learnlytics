@@ -22,7 +22,7 @@ def result_rows():
     outcome = a.get("outcome", "")
     search = f"%{a.get('q', '')}%"
     rows = db.query(
-        """SELECT t.id AS attempt_id, s.name AS student, s.email, c.code AS course, x.title AS assessment,
+        """SELECT t.id AS attempt_id, s.name AS student, s.email, c.code AS course, x.id AS assessment_id, x.title AS assessment,
                   t.score, t.total, t.percent, t.passed, t.submitted_at, x.results_released AS released
            FROM attempts t
            JOIN users s ON s.id=t.student_id

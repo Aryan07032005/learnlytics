@@ -32,7 +32,7 @@ def recommendations(student_id):
     for topic in topic_performance(student_id=student_id, released_only=True):
         if topic["percent"] >= WEAK_BELOW:
             continue
-        materials = db.query("SELECT id, title FROM materials WHERE topic_id=%s ORDER BY id", (topic["topic_id"],))
+        materials = db.query("SELECT id, title, url, file_name FROM materials WHERE topic_id=%s ORDER BY id", (topic["topic_id"],))
         action = (f"Revise the {len(materials)} material(s) below, then review your wrong answers."
                   if materials else
                   "Review your wrong answers and ask your instructor for material on this topic.")

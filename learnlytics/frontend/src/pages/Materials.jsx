@@ -45,8 +45,8 @@ function AddMaterial({ course, onAdded, reloadCourse }) {
   );
 }
 
-export default function Materials({ course, staff, reloadCourse }) {
-  const [filter, setFilter] = useState({ q: "", topic_id: "" });
+export default function Materials({ course, staff, reloadCourse, topicId, materialId }) {
+  const [filter, setFilter] = useState({ q: "", topic_id: topicId || "" });
   const state = useData(`/courses/${course.id}/materials` + query(filter));
   const action = useAction();
   const remove = (m) => window.confirm(`Delete "${m.title}"?`) &&
@@ -69,7 +69,7 @@ export default function Materials({ course, staff, reloadCourse }) {
             <article className="card" key={m.id}>
               <h3>{m.title}</h3>
               <p className="muted">{m.topic}</p>
-              {m.content_text && <details><summary>Read notes</summary><p className="pre">{m.content_text}</p></details>}
+              {m.content_text && <details open={String(m.id) === materialId}><summary>Read notes</summary><p className="pre">{m.content_text}</p></details>}
               <div className="row">
                 {m.url && <a href={m.url} target="_blank" rel="noreferrer">Open link</a>}
                 {m.file_name && <a href={`/api/materials/${m.id}/file`}>Download {m.file_name}</a>}

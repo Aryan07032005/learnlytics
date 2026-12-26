@@ -28,7 +28,13 @@ export default function Dashboard({ user }) {
             {data.recommendations.map((r) => (
               <div className="recommend" key={r.topic_id}>
                 <p>{r.message}</p>
-                {r.materials.map((m) => <a key={m.id} href={`#/courses/${r.course_id}`}>{m.title}</a>)}
+                {r.materials.map((m) => (
+                  <span key={m.id}>
+                    <a href={`#/courses/${r.course_id}/${r.topic_id}/${m.id}`}>{m.title}</a>
+                    {m.file_name && <a href={`/api/materials/${m.id}/file`}>Download file</a>}
+                    {m.url && <a href={m.url} target="_blank" rel="noreferrer">Open link</a>}
+                  </span>
+                ))}
               </div>
             ))}
           </section>

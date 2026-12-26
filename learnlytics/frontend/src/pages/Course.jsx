@@ -6,7 +6,7 @@ import Questions from "./Questions";
 import Assessments from "./Assessments";
 import Students from "./Students";
 
-export default function Course({ id, user }) {
+export default function Course({ id, user, topicId, materialId }) {
   const state = useData(`/courses/${id}`);
   const [tab, setTab] = useState("Materials");
   const staff = user.role !== "student";
@@ -20,7 +20,7 @@ export default function Course({ id, user }) {
           <p className="muted">{course.description}</p>
           <div className="tabs">{tabs.map((t) =>
             <button key={t} className={t === tab ? "active" : ""} onClick={() => setTab(t)}>{t}</button>)}</div>
-          {tab === "Materials" && <Materials {...props} />}
+          {tab === "Materials" && <Materials {...props} topicId={topicId} materialId={materialId} />}
           {tab === "Assessments" && <Assessments {...props} />}
           {tab === "Question bank" && <Questions {...props} />}
           {tab === "Students" && <Students {...props} />}

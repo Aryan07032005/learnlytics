@@ -4,7 +4,8 @@ import { api } from "../api";
 import { Field, useAction } from "../ui";
 
 const DEMO = [["Admin", "admin@demo.test", "Admin@123"], ["Instructor", "instructor@demo.test", "Teach@123"],
-  ["Student", "student@demo.test", "Student@123"]];
+  ["Student", "student@demo.test", "Student@123"],
+  ["Weak Student", "student4@demo.test", "Student@123"]];
 
 export default function Login({ onLogin }) {
   const [signup, setSignup] = useState(false);

@@ -24,7 +24,7 @@ function useRoute() {
 
 function App() {
   const [user, setUser] = useState(undefined); // undefined = still checking
-  const [page, id] = useRoute();
+  const [page, id, topicId, materialId] = useRoute();
   useEffect(() => { api("/me").then(setUser).catch(() => setUser(null)); }, []);
   if (user === undefined) return <p className="muted center">Loading… (a free server can take a minute to wake up)</p>;
   if (!user) return <Login onLogin={setUser} />;
@@ -34,7 +34,7 @@ function App() {
   const logout = () => api("/logout", "POST").then(() => setUser(null));
 
   let view = <Dashboard user={user} />;
-  if (page === "courses") view = id ? <Course key={id} id={id} user={user} /> : <Courses user={user} />;
+  if (page === "courses") view = id ? <Course key={[id, topicId, materialId].join()} id={id} user={user} topicId={topicId} materialId={materialId} /> : <Courses user={user} />;
   if (page === "results") view = <Results user={user} />;
   if (page === "users" && user.role === "admin") view = <Users />;
   if (page === "account") view = <Account user={user} onChange={setUser} />;
