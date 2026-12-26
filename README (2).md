@@ -1,6 +1,6 @@
 # Learnlytics: Student Learning and Performance Analytics Platform
 
-**Name:** _your full name_  **Roll number:** _your roll number_
+**Name:** Vallakati Aryan **Roll number:** 2311cs010663
 
 | | |
 |---|---|
