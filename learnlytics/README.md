@@ -15,7 +15,7 @@
 | Student (strong) | student@demo.test | Student@123 |
 | Student (weak, shows recommendations) | student4@demo.test | Student@123 |
 
-Other students: student2, student3, student5 (same password). Each course has one released test with results and one open quiz to attempt.
+Other students: student2, student3, student5 (same password). One-click demo login buttons are also available on the sign-in screen (Admin, Instructor, and Student). Each course has one released test with results and one open quiz to attempt.
 
 ## Technology
 React 19 (frontend), Python Flask (REST API), PostgreSQL, Google Gemini (question generation). One service serves both the API and the built frontend.
@@ -88,7 +88,7 @@ frontend/src/           React pages
 | Automatic grading and results | ✅ | services/grading.py |
 | Student and instructor dashboards, topic analysis | ✅ | routes/analytics.py |
 | Personalised recommendations below 50% | ✅ | services/recommendations.py |
-| Search, filtering, reporting (CSV, print) | ✅ | each list page, Results |
+| Search, filtering, reporting (CSV, print) | ✅ | each list page, Results (search, course, assessment, pass/fail) |
 | Students see only enrolled courses | ✅ | require_course() |
 | Timer continues after refresh | ✅ | server-side expires_at |
 | No duplicate submissions | ✅ | UNIQUE constraint and row lock |
@@ -97,20 +97,27 @@ frontend/src/           React pages
 | Statistics from database records | ✅ | SQL queries |
 | Responsive UI | ✅ | static/styles.css |
 
+## Additional features beyond core requirements
+- Public student self-signup (`/api/register`): always assigns the `student` role, ignoring any role sent by the client.
+- Account page: edit profile name, change password, and view enrolled/assigned courses.
+- Student score progress chart and instructor "Hardest questions" analytics on the dashboard.
+- Direct recommendation links to the matching topic filter, opened notes, file download, or external URL.
+- One-click demo login buttons on the sign-in page (Admin, Instructor, and Student).
+
 ## Assumptions
 - One attempt per student per assessment. Passing marks are a percentage.
 - Releasing results is final and closes the assessment, so answers cannot leak to later attempts.
 - Students see scores, statistics and recommendations only for released results.
 - Unanswered questions count as wrong.
 - Recommendations are rule-based (topic score and that topic's materials), so they work without AI.
-- Admins create accounts; there is no public sign-up.
+- Public sign-up creates student accounts only (with no course enrollments until an admin enrolls them); admins create instructor and admin accounts.
 
 ## Known limitations
 - No password reset email; an admin sets a new password.
 - AI generation depends on the Gemini free quota.
 - Uploads: PDF, TXT, MD up to 5 MB. Scanned PDFs have no extractable text.
 - Free hosting sleeps when idle, so the first request can be slow.
-- Login rate limiting is kept in memory, per server process.
+- Login rate limiting is kept in memory per server process and keys on `request.remote_addr` (behind a reverse proxy without `ProxyFix`, multiple users can share the same proxy IP).
 - No pagination; designed for class-sized data.
 
 ## AI usage declaration

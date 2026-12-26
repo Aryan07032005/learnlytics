@@ -4,8 +4,7 @@ import { api } from "../api";
 import { Field, useAction } from "../ui";
 
 const DEMO = [["Admin", "admin@demo.test", "Admin@123"], ["Instructor", "instructor@demo.test", "Teach@123"],
-  ["Student", "student@demo.test", "Student@123"],
-  ["Weak Student", "student4@demo.test", "Student@123"]];
+  ["Student", "student@demo.test", "Student@123"]];
 
 export default function Login({ onLogin }) {
   const [signup, setSignup] = useState(false);
@@ -20,6 +19,14 @@ export default function Login({ onLogin }) {
   const submit = (e) => { e.preventDefault(); send(signup ? "/register" : "/login", form); };
   return (
     <main className="auth">
+      <div className="intro">
+        <h2>Learn smarter.<br />See your progress.</h2>
+        <ul>
+          <li>AI-assisted tests, approved by instructors</li>
+          <li>Automatic grading and topic-wise analysis</li>
+          <li>Study recommendations for weak topics</li>
+        </ul>
+      </div>
       <div className="card">
         <h1>Learnlytics</h1>
         <p className="muted">{signup ? "Create your student account" : "Sign in to continue"}</p>
