@@ -1,5 +1,7 @@
 import time
 
+import psycopg
+
 from flask import Blueprint, g, jsonify, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -29,6 +31,27 @@ def login():
     return jsonify({k: user[k] for k in ("id", "name", "email", "role")})
 
 
+@bp.post("/register")
+def register():
+    """Public sign-up creates STUDENT accounts only. The role is never read from the request."""
+    data = body()
+    name = text(data, "name", "Name", limit=100)
+    email = text(data, "email", "Email", limit=200).lower()
+    password = str(data.get("password", ""))
+    if "@" not in email:
+        raise ApiError("Enter a valid email")
+    if len(password) < 8:
+        raise ApiError("Password needs at least 8 characters")
+    try:
+        user = db.one("""INSERT INTO users (name,email,password_hash,role) VALUES (%s,%s,%s,'student')
+                         RETURNING id, name, email, role""", (name, email, generate_password_hash(password)))
+    except psycopg.IntegrityError:
+        raise ApiError("That email is already registered", 409)
+    session.clear()
+    session["user_id"] = user["id"]
+    return jsonify(user), 201
+
+
 @bp.post("/logout")
 def logout():
     session.clear()
@@ -39,6 +62,21 @@ def logout():
 @login_required()
 def me():
     return jsonify(g.user)
+
+
+@bp.get("/account")
+@login_required()
+def account():
+    row = db.one("SELECT created_at FROM users WHERE id=%s", (g.user["id"],))
+    return jsonify({**g.user, "created_at": row["created_at"]})
+
+
+@bp.put("/account")
+@login_required()
+def update_account():
+    name = text(body(), "name", "Name", limit=100)
+    db.run("UPDATE users SET name=%s WHERE id=%s", (name, g.user["id"]))
+    return jsonify({**g.user, "name": name})
 
 
 @bp.post("/password")

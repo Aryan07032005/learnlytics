@@ -72,6 +72,21 @@ def results_csv():
                     headers={"Content-Disposition": "attachment; filename=results.csv"})
 
 
+def hardest_questions(instructor_id):
+    """The five questions answered correctly least often. 0 means all instructors."""
+    return db.query(
+        """SELECT q.id, q.text, c.code AS course, count(*)::int AS attempts,
+             (100.0 * count(*) FILTER (WHERE s.selected_index=q.correct_index) / count(*))::float AS percent
+           FROM attempts a
+           JOIN assessment_questions aq ON aq.assessment_id=a.assessment_id
+           JOIN questions q ON q.id=aq.question_id
+           JOIN courses c ON c.id=q.course_id
+           LEFT JOIN answers s ON s.attempt_id=a.id AND s.question_id=q.id
+           WHERE a.submitted_at IS NOT NULL AND (%s=0 OR c.instructor_id=%s)
+           GROUP BY q.id, q.text, c.code
+           ORDER BY percent, attempts DESC, q.id LIMIT 5""", (instructor_id, instructor_id))
+
+
 @bp.get("/dashboard")
 @login_required()
 def dashboard():
@@ -89,9 +104,11 @@ def dashboard():
         summary["courses"] = db.one("SELECT count(*)::int AS n FROM enrollments WHERE student_id=%s", (u["id"],))["n"]
         data["topics"] = topic_performance(student_id=u["id"], released_only=True)
         data["recommendations"] = recommendations(u["id"])
+        data["progress"] = [r for r in reversed(rows) if r["percent"] is not None][-10:]  # oldest first
         return jsonify(data)
     owner = u["id"] if u["role"] == "instructor" else 0
     data["topics"] = topic_performance(instructor_id=owner)
+    data["hard_questions"] = hardest_questions(owner)
     counts = db.one(
         """SELECT count(*)::int AS courses,
              (SELECT count(DISTINCT e.student_id) FROM enrollments e JOIN courses c ON c.id=e.course_id

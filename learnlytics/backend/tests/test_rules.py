@@ -170,3 +170,21 @@ def test_admin_manages_users_and_courses(app):
     admin.put(f"/api/users/{uid}", json={**user, "password": "", "is_active": False}, headers=H)
     assert client.get("/api/me").status_code == 401
     assert admin.delete("/api/courses/1", headers=H).status_code == 200
+
+
+def test_signup_creates_students_only_and_profile_updates(app):
+    client = app.test_client()
+    data = {"name": "Neo", "email": "neo@demo.test", "password": "Passw0rd!", "role": "admin"}
+    r = client.post("/api/register", json=data, headers=H)
+    assert r.status_code == 201 and r.json["role"] == "student"
+    assert client.get("/api/users").status_code == 403
+    assert client.get("/api/courses").json == []
+    assert app.test_client().post("/api/register", json=data, headers=H).status_code == 409
+    client.put("/api/account", json={"name": "Neo B"}, headers=H)
+    assert client.get("/api/account").json["name"] == "Neo B"
+
+
+def test_dashboard_progress_and_hardest_questions(app):
+    assert len(login(app, "student").get("/api/dashboard").json["progress"]) == 2
+    hard = login(app, "instructor").get("/api/dashboard").json["hard_questions"]
+    assert len(hard) == 5 and hard[0]["percent"] <= hard[-1]["percent"]

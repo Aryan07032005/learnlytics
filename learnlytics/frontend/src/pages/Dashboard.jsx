@@ -11,7 +11,13 @@ export default function Dashboard({ user }) {
   return (
     <Loaded state={state}>{(data) => (
       <>
-        <h2>Welcome, {user.name}</h2>
+        <div className="hero">
+          <h2>Welcome, {user.name}</h2>
+          <p>{student ? "Track your progress and see what to revise next." : "See how your students are performing."}</p>
+        </div>
+        {student && data.summary.courses === 0 && (
+          <p className="notice success">Your account is ready. Ask your admin to enrol you in a course to see materials and tests.</p>
+        )}
         <div className="grid">
           {Object.entries(data.summary).map(([key, value]) => <Stat key={key} label={LABELS[key]} value={value} />)}
         </div>
@@ -27,10 +33,34 @@ export default function Dashboard({ user }) {
             ))}
           </section>
         )}
+        {student && (
+          <section className="card">
+            <h3>Progress over time</h3>
+            {!data.progress.length ? <p className="muted">Your released test scores will appear here.</p> : (
+              <div className="columns">
+                {data.progress.map((r) => (
+                  <a key={r.attempt_id} href={`#/attempt/${r.attempt_id}`} title={r.assessment}>
+                    <b>{Math.round(r.percent)}%</b>
+                    <div className="column"><div className={r.passed ? "" : "low"} style={{ height: r.percent + "%" }} /></div>
+                    <span>{r.assessment}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
         <section className="card">
           <h3>Topic-wise performance</h3>
           <TopicBars topics={data.topics} />
         </section>
+        {!student && (
+          <section className="card">
+            <h3>Hardest questions</h3>
+            <Table rows={data.hard_questions} empty="No submissions yet." columns={[
+              ["Course", (r) => r.course], ["Question", (r) => <span className="wrap">{r.text}</span>],
+              ["Correct", (r) => Math.round(r.percent) + "%"], ["Attempts", (r) => r.attempts]]} />
+          </section>
+        )}
         {!student && (
           <section className="card">
             <h3>Students needing attention (average below 50%)</h3>

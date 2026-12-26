@@ -39,3 +39,9 @@ schema.sql → security.py → routes/auth.py → routes/questions.py + services
 ## Video plan (max 15 minutes)
 1. Problem and roles (1 min). 2. Demo: admin, instructor with AI, student test with refresh, release, recommendations (6 min).
 3. Architecture and database (3 min). 4. AI integration (2 min). 5. Code and business rules (3 min).
+
+## Added features
+- Sign-up: `register()` in routes/auth.py. The role is fixed to student, so nobody can make themselves admin.
+- Account page: GET/PUT /api/account.
+- Progress chart: released scores, oldest first, drawn with plain CSS.
+- Hardest questions: SQL in routes/analytics.py, grouped by question.
