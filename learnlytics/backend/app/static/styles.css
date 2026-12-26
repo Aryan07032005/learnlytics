@@ -92,7 +92,7 @@ header { position:sticky; top:0; z-index:3; }
 .intro h2 { font-size:34px; }
 .intro li { margin:8px 0; }
 @media (max-width:860px) { .intro { display:none; } }
-@media (max-width:600px) { header { position:static; } .timer { top:0; } }
+@media (max-width:900px) { header { position:static; } .timer { top:0; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 @media (max-width:600px) { .who { display:none; } header { padding:8px 12px; } .row input:not([type=radio]), .row select { width:100%; } .row .grow { width:auto !important; } }
 @media print { header, .row, button { display:none !important; } body { background:#fff; } }
