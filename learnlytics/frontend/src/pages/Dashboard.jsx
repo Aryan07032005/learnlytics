@@ -69,7 +69,7 @@ export default function Dashboard({ user }) {
         )}
         {!student && (
           <section className="card">
-            <h3>Students needing attention (average below 50%)</h3>
+            <h3>Students who could use support (average below 50%)</h3>
             <Table rows={data.at_risk} empty="No students are below 50%." columns={[
               ["Student", (r) => r.student], ["Email", (r) => r.email], ["Average %", (r) => r.average]]} />
           </section>
