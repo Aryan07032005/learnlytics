@@ -1,6 +1,6 @@
 # Learnlytics: Student Learning and Performance Analytics Platform
 
-**Name:** _your full name_  **Roll number:** _your roll number_
+**Name:** Vallakati Aryan  **Roll number:** 2311cs010663
 
 | | |
 |---|---|
@@ -114,6 +114,7 @@ frontend/src/           React pages
 
 ## Known limitations
 - No password reset email; an admin sets a new password.
+- Sign-up does not verify email addresses and is not rate limited.
 - AI generation depends on the Gemini free quota.
 - Uploads: PDF, TXT, MD up to 5 MB. Scanned PDFs have no extractable text.
 - Free hosting sleeps when idle, so the first request can be slow.
