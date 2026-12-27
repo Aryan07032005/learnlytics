@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Live application | _add URL_ |
+| Live application | https://learnlytics-npf6.onrender.com |
 | Demo video | _add link_ |
 
 ## Highlights
