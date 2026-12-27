@@ -125,4 +125,4 @@ frontend/src/           React pages
 - No pagination; designed for class-sized data.
 
 ## AI usage declaration
-The application code, tests and documentation were generated with an AI assistant (Claude). _Describe here what you yourself reviewed, changed, tested and deployed._ Google Gemini is used inside the application to generate draft questions.
+I used an AI assistant (Claude) to generate the application code, design, tests and documentation, including later features and fixes. My part was providing the assignment and feature requests, setting up the database and API keys, running the app, and deploying it through GitHub and Render.I reviewed the codebase and business rules, refined the UI styling, dashboard wording, and README, configured and deployed the application on Render with Neon PostgreSQL, rotated database credentials, and tested all user roles and live functionality. Google Gemini is used inside the application to generate draft questions, which an instructor must approve.
