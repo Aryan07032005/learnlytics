@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Live application | https://learnlytics-npf6.onrender.com |
-| Demo video | _add link_ |
+| Demo video | https://drive.google.com/file/d/1wLFxyqTVgQYb153qEHSYD19PplgES8h2/view?usp=sharing |
 
 ## Highlights
 - **Student self sign-up** (`/api/register`): always assigns the `student` role (an admin then enrols the student in courses)
